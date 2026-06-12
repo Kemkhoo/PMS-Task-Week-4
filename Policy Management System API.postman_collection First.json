@@ -1,0 +1,777 @@
+{
+  "info": {
+    "_postman_id": "2dc292af-f18d-4b8e-8467-4616eba1f3d8",
+    "name": "Policy Management System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55623312",
+    "_collection_link": "https://go.postman.co/collection/55623312-2dc292af-f18d-4b8e-8467-4616eba1f3d8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Policies",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful POST request\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is less than 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is present\", function () {\r",
+                  "    pm.response.to.have.header(\"Content-Type\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has expected fields\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    \r",
+                  "    pm.expect(jsonData).to.have.property('token');\r",
+                  "    pm.expect(jsonData).to.have.property('user');\r",
+                  "    pm.expect(jsonData.user).to.have.property('id');\r",
+                  "    pm.expect(jsonData.user).to.have.property('email');\r",
+                  "    pm.expect(jsonData.user).to.have.property('first_name');\r",
+                  "    pm.expect(jsonData.user).to.have.property('last_name');\r",
+                  "    pm.expect(jsonData.user).to.have.property('role');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"davit.kemkhadze33@test.com\",    \r\n    \"password\" :\"secret123\",\r\n    \"password_confirmation\":\"secret123\",\r\n    \"first_name\":\"davit\",\r\n    \"last_name\":\"kemkhadze\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response time is less than 200ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Content-Type is present\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "});",
+                  "",
+                  "    const jsonData = pm.response.json();",
+                  "pm.test(\"Response has expected fields\", function () {",
+                  "",
+                  "    ",
+                  "    pm.expect(jsonData).to.have.property('token');",
+                  "    pm.expect(jsonData).to.have.property('user');",
+                  "    pm.expect(jsonData.user).to.have.property('id');",
+                  "    pm.expect(jsonData.user).to.have.property('email');",
+                  "    pm.expect(jsonData.user).to.have.property('first_name');",
+                  "    pm.expect(jsonData.user).to.have.property('last_name');",
+                  "    pm.expect(jsonData.user).to.have.property('role');",
+                  "});",
+                  "pm.collectionVariables.set(\"auth_token\", jsonData.token);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"davit.kemkhadze@test.com\",    \r\n    \"password\" :\"secret123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Account",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful POST request\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is less than 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is present\", function () {\r",
+                  "    pm.response.to.have.header(\"Content-Type\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has expected fields\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    \r",
+                  "    pm.expect(jsonData).to.have.property('data');\r",
+                  "    pm.expect(jsonData.data).to.have.property('address');\r",
+                  "    pm.expect(jsonData.data.address).to.have.property('address_line1');\r",
+                  "    pm.expect(jsonData.data.address).to.have.property('address_line2');\r",
+                  "    pm.expect(jsonData.data.address).to.have.property('city');\r",
+                  "    pm.expect(jsonData.data.address).to.have.property('state');\r",
+                  "    pm.expect(jsonData.data.address).to.have.property('zip_code');\r",
+                  "    pm.expect(jsonData.data).to.have.property('date_of_birth');\r",
+                  "    pm.expect(jsonData.data).to.have.property('first_name');\r",
+                  "    pm.expect(jsonData.data).to.have.property('id');\r",
+                  "    pm.expect(jsonData.data).to.have.property('last_name');\r",
+                  "    pm.expect(jsonData.data).to.have.property('phone');\r",
+                  "    pm.expect(jsonData.data).to.have.property('updated_at');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"first_name\": \"davit\",\r\n\"last_name\": \"kemkhadze\",\r\n\"email\": \"davit.kemkhadze33@test.com\",\r\n\"phone\": \"555-0100\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/accounts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Policies",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test(\"Response time is less than 200ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Content-Type is present\", function () {",
+                  "    pm.response.to.have.header(\"Content-Type\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response has expected fields\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData).to.have.property('data');",
+                  "    pm.expect(jsonData).to.have.property('meta');",
+                  "    pm.expect(jsonData.data).to.be.an('array');",
+                  "",
+                  "    if (jsonData.data.length > 0) {",
+                  "        const policy = jsonData.data[0];",
+                  "        pm.expect(policy).to.have.property('account');",
+                  "        pm.expect(policy.account).to.have.property('first_name');",
+                  "        pm.expect(policy.account).to.have.property('id');",
+                  "        pm.expect(policy.account).to.have.property('last_name');",
+                  "        pm.expect(policy).to.have.property('account_id');",
+                  "        pm.expect(policy).to.have.property('coverage');",
+                  "        pm.expect(policy).to.have.property('created_at');",
+                  "        pm.expect(policy).to.have.property('description');",
+                  "        pm.expect(policy).to.have.property('effective_date');",
+                  "        pm.expect(policy).to.have.property('expiration_date');",
+                  "        pm.expect(policy).to.have.property('id');",
+                  "        pm.expect(policy).to.have.property('insurance_type');",
+                  "        pm.expect(policy).to.have.property('policy_number');",
+                  "        pm.expect(policy).to.have.property('premium');",
+                  "        pm.expect(policy).to.have.property('status');",
+                  "        pm.expect(policy).to.have.property('updated_at');",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/policies",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Policy by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Response time is less than 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is present\", function () {\r",
+                  "    pm.response.to.have.header(\"Content-Type\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has expected fields\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "\r",
+                  "        pm.expect(jsonData).to.have.property('data');\r",
+                  "        pm.expect(jsonData.data).to.have.property('account');\r",
+                  "        pm.expect(jsonData.data.account).to.have.property('first_name');\r",
+                  "        pm.expect(jsonData.data.account).to.have.property('id');\r",
+                  "        pm.expect(jsonData.data.account).to.have.property('last_name');\r",
+                  "        pm.expect(jsonData.data).to.have.property('account_id');\r",
+                  "        pm.expect(jsonData.data).to.have.property('coverage');\r",
+                  "        pm.expect(jsonData.data).to.have.property('created_at');\r",
+                  "        pm.expect(jsonData.data).to.have.property('description');\r",
+                  "        pm.expect(jsonData.data).to.have.property('effective_date');\r",
+                  "        pm.expect(jsonData.data).to.have.property('expiration_date');\r",
+                  "        pm.expect(jsonData.data).to.have.property('id');\r",
+                  "        pm.expect(jsonData.data).to.have.property('insurance_type');\r",
+                  "        pm.expect(jsonData.data).to.have.property('policy_number');\r",
+                  "        pm.expect(jsonData.data).to.have.property('premium');\r",
+                  "        pm.expect(jsonData.data).to.have.property('status');\r",
+                  "        pm.expect(jsonData.data).to.have.property('updated_at');\r",
+                  "        pm.expect(jsonData.data).to.have.property('endorsements');\r",
+                  "        pm.expect(jsonData.data.endorsements).to.be.an('array')\r",
+                  "        if (jsonData.data.endorsements.length > 0) {\r",
+                  "            const endorsements = jsonData.data.endorsements[0];\r",
+                  "            pm.expect(endorsements).to.have.property('effective_date');\r",
+                  "            pm.expect(endorsements).to.have.property('endorsement_type');\r",
+                  "            pm.expect(endorsements).to.have.property('id');\r",
+                  "            pm.expect(endorsements).to.have.property('premium');\r",
+                  "        }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/policies/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "0351a0ea-b0c7-41c3-9826-29ebbb061536"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Policy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Successful POST request\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201, 202]);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is less than 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is present\", function () {\r",
+                  "    pm.response.to.have.header(\"Content-Type\");\r",
+                  "});\r",
+                  "const jsonData = pm.response.json();\r",
+                  "pm.test(\"Response has expected fields\", function () {\r",
+                  "    \r",
+                  "    \r",
+                  "    pm.expect(jsonData).to.have.property('data');\r",
+                  "    pm.expect(jsonData.data).to.have.property('account_id');\r",
+                  "    pm.expect(jsonData.data).to.have.property('coverage');\r",
+                  "    pm.expect(jsonData.data).to.have.property('created_at');\r",
+                  "    pm.expect(jsonData.data).to.have.property('description');\r",
+                  "    pm.expect(jsonData.data).to.have.property('effective_date');\r",
+                  "    pm.expect(jsonData.data).to.have.property('expiration_date');\r",
+                  "    pm.expect(jsonData.data).to.have.property('id');\r",
+                  "    pm.expect(jsonData.data).to.have.property('insurance_type');\r",
+                  "    pm.expect(jsonData.data).to.have.property('policy_number');\r",
+                  "    pm.expect(jsonData.data).to.have.property('premium');\r",
+                  "    pm.expect(jsonData.data).to.have.property('status');\r",
+                  "    pm.expect(jsonData.data).to.have.property('updated_at');\r",
+                  "});\r",
+                  "\r",
+                  "pm.collectionVariables.set(\"created_policy_id\", jsonData.data.id);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"account_id\": \"a54ed4b7-2c85-4cc1-9b24-47e1e751ff15\",\r\n\"insurance_type\": \"general_liability\",\r\n\"status\": \"active\",\r\n\"premium\": 120000,\r\n\"coverage\": 100000000,\r\n\"effective_date\": \"2026-01-01\",\r\n\"expiration_date\": \"2027-01-01\"\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/policies",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Policy(partial)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is less than 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is present\", function () {\r",
+                  "    pm.response.to.have.header(\"Content-Type\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has expected fields\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    \r",
+                  "    pm.expect(jsonData).to.have.property('data');\r",
+                  "    pm.expect(jsonData.data).to.have.property('account_id');\r",
+                  "    pm.expect(jsonData.data).to.have.property('coverage');\r",
+                  "    pm.expect(jsonData.data).to.have.property('created_at');\r",
+                  "    pm.expect(jsonData.data).to.have.property('description');\r",
+                  "    pm.expect(jsonData.data).to.have.property('effective_date');\r",
+                  "    pm.expect(jsonData.data).to.have.property('expiration_date');\r",
+                  "    pm.expect(jsonData.data).to.have.property('id');\r",
+                  "    pm.expect(jsonData.data).to.have.property('insurance_type');\r",
+                  "    pm.expect(jsonData.data).to.have.property('policy_number');\r",
+                  "    pm.expect(jsonData.data).to.have.property('premium');\r",
+                  "    pm.expect(jsonData.data).to.have.property('status');\r",
+                  "    pm.expect(jsonData.data).to.have.property('updated_at');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"effective_date\": \"2024-01-01\",\r\n\"expiration_date\": \"2028-01-01\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/policies/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{created_policy_id}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Policy(full)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is less than 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is present\", function () {\r",
+                  "    pm.response.to.have.header(\"Content-Type\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has expected fields\", function () {\r",
+                  "    const jsonData = pm.response.json();\r",
+                  "    \r",
+                  "    pm.expect(jsonData).to.have.property('data');\r",
+                  "    pm.expect(jsonData.data).to.have.property('account_id');\r",
+                  "    pm.expect(jsonData.data).to.have.property('coverage');\r",
+                  "    pm.expect(jsonData.data).to.have.property('created_at');\r",
+                  "    pm.expect(jsonData.data).to.have.property('description');\r",
+                  "    pm.expect(jsonData.data).to.have.property('effective_date');\r",
+                  "    pm.expect(jsonData.data).to.have.property('expiration_date');\r",
+                  "    pm.expect(jsonData.data).to.have.property('id');\r",
+                  "    pm.expect(jsonData.data).to.have.property('insurance_type');\r",
+                  "    pm.expect(jsonData.data).to.have.property('policy_number');\r",
+                  "    pm.expect(jsonData.data).to.have.property('premium');\r",
+                  "    pm.expect(jsonData.data).to.have.property('status');\r",
+                  "    pm.expect(jsonData.data).to.have.property('updated_at');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"account_id\": \"a54ed4b7-2c85-4cc1-9b24-47e1e751ff15\",\r\n\"insurance_type\": \"general_liability\",\r\n\"status\": \"active\",\r\n\"premium\": 120,\r\n\"coverage\": 100,\r\n\"effective_date\": \"2026-01-01\",\r\n\"expiration_date\": \"2027-01-01\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/policies/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{created_policy_id}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Policy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", function () {\r",
+                  "    pm.response.to.have.status(204);\r",
+                  "});\r",
+                  "pm.test(\"Response time is less than 200ms\", function () {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{auth_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/policies/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "policies",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "{{created_policy_id}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    },
+    {
+      "key": "auth_token",
+      "value": ""
+    },
+    {
+      "key": "created_policy_id",
+      "value": ""
+    },
+    {
+      "value": ""
+    }
+  ]
+}
